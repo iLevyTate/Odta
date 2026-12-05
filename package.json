@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "puppeteer": "^25.18.1",
+    "puppeteer": "^26.0.0",
     "serve": "^14.2.8",
     "wait-on": "^9.5.1"
   },
