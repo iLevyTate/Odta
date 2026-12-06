@@ -15,7 +15,9 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = readFileSync(join(root, 'js', 'calfeeds.js'), 'utf8');
 
-function loadExpand() {
+function loadExpand(t) {
+  // Production expansion uses a rolling window around today.
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 5, 1, 12) });
   const start = src.indexOf('function parseICSDate(');
   const end = src.indexOf('const CAL_FETCH_MAX_BYTES');
   assert.ok(start >= 0 && end > start, 'slice date+expand helpers');
@@ -23,8 +25,8 @@ function loadExpand() {
   return new Function('window', `${block}\n return expandEventToDateRange;`)({});
 }
 
-test('recurring multi-day all-day occurrences shift endDateISO and drop rrule', () => {
-  const expand = loadExpand();
+test('recurring multi-day all-day occurrences shift endDateISO and drop rrule', (t) => {
+  const expand = loadExpand(t);
   const ev = {
     uid: 'r', title: 'Conf', allDay: true,
     dateISO: '2026-06-01', endDateISO: '2026-06-04', // 3-day span (DTEND exclusive)
@@ -38,8 +40,8 @@ test('recurring multi-day all-day occurrences shift endDateISO and drop rrule', 
   assert.ok(occ.every(o => o.rrule === null), 'occurrences must clear rrule');
 });
 
-test('timed recurring occurrences get a per-instance end date (not the first instance)', () => {
-  const expand = loadExpand();
+test('timed recurring occurrences get a per-instance end date (not the first instance)', (t) => {
+  const expand = loadExpand(t);
   const ev = {
     uid: 't', title: 'Standup', allDay: false, time: '09:00', endTime: '09:30',
     dateISO: '2026-06-01', endDateISO: '2026-06-01',
@@ -51,8 +53,8 @@ test('timed recurring occurrences get a per-instance end date (not the first ins
     'single-day timed occurrence ends on its own date, not the first instance');
 });
 
-test('a non-recurring event is returned unchanged', () => {
-  const expand = loadExpand();
+test('a non-recurring event is returned unchanged', (t) => {
+  const expand = loadExpand(t);
   const ev = { uid: 'x', dateISO: '2026-06-01', endDateISO: '2026-06-03', allDay: true, rrule: null };
   const occ = expand(ev, 180);
   assert.equal(occ.length, 1);
@@ -60,7 +62,7 @@ test('a non-recurring event is returned unchanged', () => {
   assert.equal(occ[0].endDateISO, '2026-06-03');
 });
 
-test('the rendered range covers continuation days once rrule is cleared', () => {
+test('the rendered range covers continuation days once rrule is cleared', (t) => {
   // Cross-check with _alldayRangeCovers: an expanded occurrence must now be
   // recognised across its full span (the bug was the rrule guard returning false).
   const cov = (() => {
@@ -68,7 +70,7 @@ test('the rendered range covers continuation days once rrule is cleared', () => 
     const e = src.indexOf('// Return all feeds whose last sync', s);
     return new Function(`${src.slice(s, e)}\n return _alldayRangeCovers;`)();
   })();
-  const expand = loadExpand();
+  const expand = loadExpand(t);
   const ev = {
     uid: 'r', allDay: true, dateISO: '2026-06-01', endDateISO: '2026-06-04',
     rrule: 'FREQ=WEEKLY;COUNT=2', exdateList: [],
