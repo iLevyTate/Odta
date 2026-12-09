@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const timerSrc = readFileSync(join(root, 'js', 'timer.js'), 'utf8');
+const timerSrc = readFileSync(join(root, 'js', 'timer.js'), 'utf8').replace(/\r\n/g, '\n');
 
 test('addQuickTimer enforces QT_MAX cap', () => {
   // Cap constant must be present and addQuickTimer must reference it before
