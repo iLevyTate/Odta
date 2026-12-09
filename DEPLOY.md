@@ -4,7 +4,7 @@ Odta is a static PWA — no build step, no server-side code, no API. You just ne
 
 ## Web app manifest `id`
 
-[`manifest.json`](manifest.json) uses `"id": "./"`. The browser resolves it relative to the manifest URL, so the installed app identity matches **whatever directory hosts** `index.html` and `manifest.json` — site root (`https://example.com/`) or a subpath (`https://<user>.github.io/odtaulai/`) without editing the file.
+[`manifest.json`](manifest.json) uses `"id": "odtaulai-tasks"` as its stable install identity on each origin. The relative `start_url` and `scope` let you serve the same files at a site root or a project subpath.
 
 Changing `id` later can make existing installs look like a separate app until old entries are removed.
 
@@ -21,10 +21,12 @@ Changing `id` later can make existing installs look like a separate app until ol
 
 ## Option 2: GitHub Pages (free, permanent URL)
 
-1. Create a new GitHub repo (e.g., `odtaulai`)
+The live deployment uses the `main` branch and the [odta.app](https://odta.app) custom domain. To host your own copy:
+
+1. Create a new GitHub repo (e.g., `Odta`)
 2. Upload all project files to the repo root
 3. Repo Settings → Pages → Source: `main` branch, `/` (root)
-4. Wait ~2 minutes, then visit `https://<username>.github.io/odtaulai/`
+4. Remove the original `CNAME` from your copy, then visit `https://<username>.github.io/Odta/` once the Pages deployment completes.
 
 ---
 

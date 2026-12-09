@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ui = readFileSync(join(root, 'js', 'ui.js'), 'utf8');
-const html = readFileSync(join(root, 'index.html'), 'utf8');
+const html = readFileSync(join(root, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 
 test('listId is in the snapshot-synced chip fields (list change survives close)', () => {
   const m = ui.match(/const TASK_MODAL_CHIP_FIELDS\s*=\s*\[([^\]]*)\]/);

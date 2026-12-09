@@ -19,7 +19,7 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(root, 'index.html'), 'utf8');
-const sw = readFileSync(join(root, 'sw.js'), 'utf8');
+const sw = readFileSync(join(root, 'sw.js'), 'utf8').replace(/\r\n/g, '\n');
 const worker = readFileSync(join(root, 'js', 'gen-worker.js'), 'utf8');
 
 const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];

@@ -45,6 +45,9 @@
 
 ---
 
+> [!NOTE]
+> Active development has ended. The live app is available at [odta.app](https://odta.app). Use **Data → Full backup (.json)** to save a copy of your tasks and settings. To restore from that file, use **Data → Restore backup**.
+
 ## What it stands for
 
 > **Odta** stands for **On Device Task App** — pronounced **"OH-duh"**.
@@ -62,7 +65,7 @@
 | **Trust** | Destructive AI "fix it for me" buttons | AI **proposes** updates — you preview, apply, undo |
 
 > [!IMPORTANT]
-> **Local-first isn't a marketing word here.** The app shell, all JS libraries (Transformers.js, chrono-node, PeerJS) and the ONNX runtime are **vendored under `js/vendor/`** — open the app offline on the very first launch and tasks, timer, search, and storage all work without a network round-trip. The embedding model weights belong at `assets/models/` and are vendor-ready: commit them via `npm run fetch-models` for fully-offline AI from minute zero, or let transformers.js fetch them from Hugging Face on first AI feature use (~33 MB, cached by the browser + service worker after). The only other outbound calls the app makes are the optional calendar feeds and P2P sync **you** turn on.
+> **Local-first isn't a marketing word here.** The app shell, all JS libraries (Transformers.js, chrono-node, PeerJS) and the ONNX runtime are **vendored under `js/vendor/`** — load the hosted app once while online so the service worker can cache it. Tasks, timer, search, and storage then work offline. The embedding model weights belong at `assets/models/` and are vendor-ready: commit them via `npm run fetch-models` for fully-offline AI from minute zero, or let transformers.js fetch them from Hugging Face on first AI feature use (~33 MB, cached by the browser + service worker after). The only other outbound calls the app makes are the optional calendar feeds and P2P sync **you** turn on.
 
 ---
 

@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pwa = readFileSync(join(root, 'js', 'pwa.js'), 'utf8');
+const pwa = readFileSync(join(root, 'js', 'pwa.js'), 'utf8').replace(/\r\n/g, '\n');
 const app = readFileSync(join(root, 'js', 'app.js'), 'utf8');
 const version = readFileSync(join(root, 'js', 'version.js'), 'utf8');
 const html = readFileSync(join(root, 'index.html'), 'utf8');
